@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffb38a" />
+  <title>Portal de Actividades — Ambiental, SST y Otros — ENRIQUE ERAZO — 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#cardsGrid">Saltar al contenido</a>
+
+  <header class="app-header">
+    <div class="title-left">
+      <div class="logo" aria-hidden="true">
+        <!-- Hoja (Ambiental) -->
+        <svg class="icon leaf" viewBox="0 0 64 64" role="img" aria-label="Ambiental">
+          <path d="M12 44c12 6 24-8 28-16 6-12 12-16 12-16s-6 18-12 26c-8 12-20 16-28 6z" fill="#82d19a"/>
+        </svg>
+        <!-- Casco (SST) -->
+        <svg class="icon helmet" viewBox="0 0 64 64" role="img" aria-label="SST">
+          <path d="M8 40c0-13 11-24 24-24s24 11 24 24v4H8v-4z" fill="#ffb38a"/>
+          <path d="M26 20h12v8H26z" fill="#222"/>
+          <path d="M8 44h48v4H8z" fill="#ff6b6b"/>
+        </svg>
+        <!-- Piezas (Otros) -->
+        <svg class="icon puzzle" viewBox="0 0 64 64" role="img" aria-label="Otros">
+          <path d="M20 20h12a6 6 0 1 1 12 0h12v24H44a6 6 0 1 1-12 0H20z" fill="#a8c5ff"/>
+        </svg>
+      </div>
+      <div class="title-text">
+        <h1>Portal de Actividades — Ambiental, SST y Otros</h1>
+        <p class="subtitle">Aprende jugando | ENRIQUE ERAZO — 2026</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Selector de categoría">
+      <button class="tab-btn" data-cat="ambiental" id="tabAmbiental" aria-pressed="true">
+        <span class="tab-icon" aria-hidden="true">🌿</span>
+        <span>Ambiental</span>
+      </button>
+      <button class="tab-btn" data-cat="sst" id="tabSst" aria-pressed="false">
+        <span class="tab-icon" aria-hidden="true">🦺</span>
+        <span>SST</span>
+      </button>
+      <button class="tab-btn" data-cat="otros" id="tabOtros" aria-pressed="false">
+        <span class="tab-icon" aria-hidden="true">🧩</span>
+        <span>Otros</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero card" role="region" aria-label="Bienvenida">
+    <div class="hero-content">
+      <h2>Elige tu ruta</h2>
+      <p>
+        Explora actividades interactivas para fortalecer competencias en
+        <strong>educación ambiental</strong>, <strong>seguridad y salud en el trabajo</strong> y <strong>otros proyectos</strong> que potencian tu aprendizaje.
+      </p>
+      <div class="hero-actions">
+        <button class="btn primary" data-cat="ambiental">🌿 Entrar a Ambiental</button>
+        <button class="btn accent" data-cat="sst">🦺 Entrar a SST</button>
+        <button class="btn other" data-cat="otros">🧩 Entrar a Otros</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="app-main">
+    <section class="toolbar card" role="region" aria-label="Herramientas de filtrado">
+      <div class="toolbar-left">
+        <div class="badge cat-badge" id="currentCategoryBadge" aria-live="polite">
+          <span class="emoji" id="catEmoji" aria-hidden="true">🌿</span>
+          <span id="catLabel">Ambiental</span>
+        </div>
+        <div class="counter">
+          <span id="countVisible">0</span>/<span id="countTotal">0</span> actividades
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <label class="sr-only" for="searchInput">Buscar actividad</label>
+        <input id="searchInput" type="search" placeholder="Buscar actividad..." autocomplete="off" />
+        <label class="sr-only" for="sortSelect">Ordenar</label>
+        <select id="sortSelect">
+          <option value="az">A → Z (nombre)</option>
+          <option value="za">Z → A (nombre)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="cardsGrid" aria-live="polite">
+      <!-- Tarjetas generadas por JS -->
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <span>©TOODOS LOS DERECHOS RESERVADOS - ENRIQUE ERAZO - 2026®</span>
+    </div>
+  </footer>
+
+  <!-- Modal de contraseña (para Portafolio) -->
+  <div id="pwModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="modal-dialog">
+      <h3 id="pwTitle">Acceso protegido</h3>
+      <p id="pwDesc" class="modal-desc">Ingresa la contraseña para abrir <span id="pwActivityName">esta actividad</span>.</p>
+      <label class="modal-label">Contraseña:
+        <input id="pwInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••••" />
+      </label>
+      <div class="modal-actions">
+        <button id="pwCancel" class="btn">Cancelar</button>
+        <button id="pwOk" class="btn open">Abrir</button>
+      </div>
+      <p id="pwError" class="modal-error hidden">Contraseña incorrecta. Intenta de nuevo.</p>
+    </div>
+    <div class="modal-backdrop"></div>
+  </div>
+</body>
+</html>
